@@ -109,13 +109,13 @@ reason is not obvious keeps it, in one clause, since the reason is what stops a 
 - _Commits:_ who commits what, and what a message carries.
 - _How to work with the owner:_ the working style (see below).
 - _Commands, and what each kind of change runs:_ tests, type checks, lint, probes.
-- _Verify before asserting:_ the mistakes that cost a wrong conclusion once, as one-line warnings. Six proved
-  themselves early, so start with them: a changed decision touches every file that restates it, so search the docs for
-  its old words before calling the batch done; a claim goes into a commit message only after it was run; a docs edit and
-  its commit run as one chain that stops at the first failure, so a commit never names docs it does not hold; a doc
-  looks unused only after its `git log` says so, since empty now may mean just cleared; when comparing two versions,
-  confirm the variable was free to vary, since pinning it makes "no change" vacuous; and a passing diff means the code
-  agreed, not that the question was asked, so check what the run actually used.
+- _Verify before asserting:_ the mistakes that cost a wrong conclusion once, as one-line warnings. Six proved themselves
+  early, so start with them: a changed decision touches every file that restates it, so search the docs for its old
+  words before calling the batch done; a claim goes into a commit message only after it was run; a docs edit and its
+  commit run as one chain that stops at the first failure, so a commit never names docs it does not hold; a doc looks
+  unused only after its `git log` says so, since empty now may mean just cleared; when comparing two versions, confirm
+  the variable was free to vary, since pinning it makes "no change" vacuous; and a passing diff means the code agreed,
+  not that the question was asked, so check what the run actually used.
 - _Traps:_ short warnings about the code. The detail lives in the owning file; the trap stays here only as a pointer.
 
 No state, no progress, no decisions, no history. Those have homes of their own.
@@ -395,11 +395,11 @@ misplaced facts, sizes, ideas and friction, checked against what the session did
   waits whole: none of its docs is committed on its own, since the owner amends the code into the last commit when the
   two belong together.
 - **Code is never committed before the owner says so.** A go to write it is not a go to commit it; starting vibe or
-  pop-in mode for a phase is the say-so for that phase's batches, each committed with its docs once the checks pass.
-  Asking for the next change is the say-so for the code written earlier and still uncommitted: it is committed, or
-  amended into its batch's commit, before the new change is written, so each review shows only what is new. A question
-  about that code is not a say-so; "done" or "commit" is, with nothing new asked. Code is anything that does something:
-  source, config, build files. A comment or docstring the owner asked for counts as docs.
+  pop-in mode for a phase, or for the steps the owner names, is the say-so for its batches, each committed with its docs
+  once the checks pass. Asking for the next change is the say-so for the code written earlier and still uncommitted: it
+  is committed, or amended into its batch's commit, before the new change is written, so each review shows only what is
+  new. A question about that code is not a say-so; "done" or "commit" is, with nothing new asked. Code is anything that
+  does something: source, config, build files. A comment or docstring the owner asked for counts as docs.
 - **One commit per batch.** A batch is a piece of work written and reviewed together: the doc changes from one topic
   talked through, or in vibe mode a small piece of the build. Work is committed in the same batches it is written in
   (see "Write on the owner's go"). A later change in the same batch is amended into its commit; amending anything else,
@@ -432,8 +432,8 @@ These shaped the docs as much as the files did:
   - **Design mode:** questions, decisions, the vision and the prototype; no code. Phase 0 runs in it.
   - **Learning mode:** side by side, one step at a time, for a part the owner wants to understand; nothing committed
     unasked.
-  - **Vibe mode:** the agent builds a settled phase in small committed batches while the owner reviews through git, once
-    the foundation exists (see "After Phase 0").
+  - **Vibe mode:** the agent builds a settled phase, or the settled steps of one the owner names, in small committed
+    batches while the owner reviews through git, once the foundation exists (see "After Phase 0").
   - **Pop-in mode:** vibe mode with features held back for the owner to write. The agent names it with the other build
     modes at the start of Phase 1 ("After Phase 0"). Why: the owner learns by writing the parts they choose, while the
     phase still moves at vibe speed.
@@ -472,8 +472,8 @@ These shaped the docs as much as the files did:
 - **Agree on where a new file or folder goes before creating it,** for code and for the owner's docs (`docs/vision/`).
   Show the tree it gives. The owner reads the structure to picture the design. Renames and moves too. In vibe and pop-in
   mode, a file in a place the code map already has needs no stop; a new folder, or a file outside the layout, is agreed
-  while the phase is settled. In `docs/dev/`, the agent's workspace, the agent places, moves and renames files itself,
-  by "Where things go" and "How a doc grows", and reports the tree it gives.
+  while the work is settled. In `docs/dev/`, the agent's workspace, the agent places, moves and renames files itself, by
+  "Where things go" and "How a doc grows", and reports the tree it gives.
 - **Number what the owner must answer.** Once a topic is talked through, the concrete questions, borderline calls and
   choices left are a numbered list, never bullets, so the owner can reply "1. yes, 2. no". Numbering restarts with each
   message.
@@ -625,9 +625,9 @@ The build runs in two stages:
    the app's state, a component built from the design tokens file). With a framework the owner already knows it is
    shorter, but it still lays one of each piece.
 2. **Then each phase in the mode the owner picks.** Once each kind of piece exists, there is a pattern to copy, and the
-   owner names the mode for each phase: vibe mode to have it built while they review, pop-in mode to write some features
-   themselves, learning mode for a part they want to understand, or design mode when the design needs rethinking.
-   Whichever it is, the phase is settled first and built by the patterns the first stage set.
+   owner names the mode for each phase, or for a few of its steps: vibe mode to have it built while they review, pop-in
+   mode to write some features themselves, learning mode for a part they want to understand, or design mode when the
+   design needs rethinking. Whichever it is, the phase is settled first and built by the patterns the first stage set.
 
 ### What the repo must hold on its own
 

@@ -141,12 +141,13 @@ next, and reviews what the owner wrote. Nothing is committed unasked.
 
 ### Vibe mode
 
-The agent builds a whole phase, or the rest of one, once the owner starts it for that phase. First comes the phase's
-design pass: owner and agent settle everything the phase needs: its **Settle first**, its open questions, its cases, any
-new folder, and a check that the prototype shows every screen and state the phase builds. Then the agent builds without
-stopping, tests first, in small batches, each committed once the project's checks pass; the owner reviews through git. A
-question that blocks nothing waits for one numbered list at the end; one that would change what is built stops the work
-at once.
+The agent builds what the owner starts it for: a whole phase, the rest of one, or a few of its steps, named when the
+mode starts. Which fits depends on the project: small phases are built whole, while a phase whose steps each need a
+design talk of their own is built a few steps at a time. First comes a design pass: owner and agent settle everything
+that work needs: the phase's **Settle first** where it touches it, its open questions, its cases, any new folder, and a
+check that the prototype shows every screen and state it builds. Then the agent builds without stopping, tests first, in
+small batches, each committed once the project's checks pass; the owner reviews through git. A question that blocks
+nothing waits for one numbered list at the end; one that would change what is built stops the work at once.
 
 **The prototype is the source of truth for the look:** every value, colour, size, time and behaviour of a screen is
 taken from it as tuned. On a value the prototype wins and the agent fixes the decision, since the owner owns the
@@ -154,17 +155,19 @@ prototype and the agent the docs; on behaviour or meaning, the agent asks. A scr
 stops the work and goes back to design mode; the agent does not invent a look.
 
 Each batch with a screen ends with a short list of what to check by eye in the running product. Afterwards the owner
-goes by look and feel, tuning the values or asking for more. Vibe mode ends when the phase or step it was started for is
-built. The owner reviews it when they choose, and what the review turns up decides what comes next.
+goes by look and feel, tuning the values or asking for more. Vibe mode ends when the phase or steps it was started for
+are built, and never runs on into the next ones. The owner reviews it when they choose, and what the review turns up
+decides what comes next.
 
 ### Pop-in mode
 
-Vibe mode with features held back for the owner to write, started by the owner by name for a phase. The agent names it
-with the other build modes at the start of Phase 1, as the project's `AGENTS.md` says.
+Vibe mode with features held back for the owner to write, started by the owner by name for a phase or the steps they
+name, as vibe mode is. The agent names it with the other build modes at the start of Phase 1, as the project's
+`AGENTS.md` says.
 
-At the end of the phase's design pass, when the owner asks, the agent lists the features the phase builds, and the owner
-picks as many as they want. The agent then builds, as in vibe mode, everything that does not depend on a picked feature,
-and stops where something does. For each picked feature it writes the skeleton: the files, the function and method
+At the end of the design pass, when the owner asks, the agent lists the features the work builds, and the owner picks as
+many as they want. The agent then builds, as in vibe mode, everything that does not depend on a picked feature, and
+stops where something does. For each picked feature it writes the skeleton: the files, the function and method
 signatures, each with a short `TODO` comment of its steps (pseudocode where it is complex), what it reads and who calls
 it; and it lists the files and their method names for the owner. The agent writes the feature's tests first, as its
 spec, unless the owner says when starting the mode that they write them; then the tests get the same skeletons and go on
@@ -237,16 +240,16 @@ outside its tidy and test commands, which can also run on one file.
    value below, at and above each limit; and a decision table for limits that depend on each other.
 4. **Coverage once,** over all the logic: a new file nothing reaches shows there.
 
-**Test the behaviour, not the mutant.** A test that reads a private field only to kill a mutant pins how the code
-works, not what it does. A test written for a survivor is seen to fail with the mutant in place, by running the tool
-again on the file. Where the tool does not reach, the code is broken by hand, the tests run, and the code restored.
-Every mutation tool has blind spots, such as code it does not mutate, a timeout it counts as caught, or a cache that
-keeps an old copy; a clean run says nothing about them, so the project's testing procedure lists its tool's as traps.
-The same pass, run before and after a refactor of the core, shows whether the refactor lost a check.
+**Test the behaviour, not the mutant.** A test that reads a private field only to kill a mutant pins how the code works,
+not what it does. A test written for a survivor is seen to fail with the mutant in place, by running the tool again on
+the file. Where the tool does not reach, the code is broken by hand, the tests run, and the code restored. Every
+mutation tool has blind spots, such as code it does not mutate, a timeout it counts as caught, or a cache that keeps an
+old copy; a clean run says nothing about them, so the project's testing procedure lists its tool's as traps. The same
+pass, run before and after a refactor of the core, shows whether the refactor lost a check.
 
 **Redundant tests** are looked for only when a file's tests are tightened, not at every phase's end. A coverage report
-that lists, on each line, the tests that ran it shows a test whose lines all list others too, checking the same
-outcome: comment it out and run mutation on the file again. If nothing new survives, propose removing it.
+that lists, on each line, the tests that ran it shows a test whose lines all list others too, checking the same outcome:
+comment it out and run mutation on the file again. If nothing new survives, propose removing it.
 
 ---
 

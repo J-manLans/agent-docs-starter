@@ -215,12 +215,13 @@ decision of the project; this procedure is for one that says they do.
 
 ### At a phase's end
 
-Before a phase's release, its first step, the logic the phase changed is measured, so no sweep piles up before a big
-release. The project picks a coverage tool and a mutation tool for its languages, as scripts outside its tidy and test
-commands, which can also run on one file.
+Before a phase's branch is merged, and before its release where the project has one, the logic the phase changed is
+measured, so no sweep piles up. The project picks a coverage tool and a mutation tool for its languages, as scripts
+outside its tidy and test commands, which can also run on one file.
 
-1. **The files:** the logic files changed since the last release's tag, from `git diff --name-only <tag>..HEAD` over the
-   logic folders. Screens and window code are left, since a mistake there shows at once.
+1. **The files:** the logic files the phase's branch changed, from `git diff --name-only main...HEAD` over the logic
+   folders; in a project with no remote, and so no phase branches, from the phase's first commit instead. Screens and
+   window code are left, since a mistake there shows at once.
 2. **Each file through mutation,** one at a time, and every survivor read as one of three: **a missing test**, where a
    decision states the rule and the test earns its place (the code style's tests); **equivalent**, where no test could
    tell the change apart, left and named in the commit message by kind; or **a behaviour no decision states**, which is

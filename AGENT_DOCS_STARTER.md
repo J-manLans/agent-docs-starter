@@ -5,6 +5,11 @@ with no memory between sessions can pick up where the last one left off, and an 
 trust what the docs say. The owner is the person the agent works with: the one who owns the project and decides what it
 is and does. Nothing here belongs to a particular project.
 
+**Its long-term aim:** less ambiguity for the agent, in as few words as will do. Every rule should leave a session one
+reading, and the docs should get leaner as they grow, not only longer. When two ways of writing a rule both work, pick
+the one with one reading and fewer words; a rule that had to be interpreted is rewritten, not given a second rule beside
+it.
+
 It grew in one project over a few months, and it states aims as much as practice. Some rules, such as tests written
 first from the owner's rules, are a burden still being learned; write them anyway, since they say what good looks like.
 

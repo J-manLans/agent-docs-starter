@@ -193,7 +193,8 @@ Merging with rebase gives `main` copies of the branch's commits under new hashes
 
 ## Testing
 
-**File:** `procedures/testing.md`. **Trigger:** "Before writing tests or the code they test."
+**File:** `procedures/testing.md`. **Trigger:** "Before writing tests or the code they test, before a refactor of the
+core, and at a phase's end."
 
 How a piece of code gets its tests, from the owner's rules to a red test to the code. How a test is written (its shape,
 its helpers, what earns it a place) stays out: that is the code style decision. Whether tests come first at all is a
@@ -211,6 +212,23 @@ decision of the project; this procedure is for one that says they do.
    check; a test cites its decision by title only when its name cannot carry the reason.
 6. **What cannot be tested automatically,** such as how something looks, is checked by hand under the phase's **Done
    when**, or in the check-by-eye list at the end of a vibe batch.
+
+### At a phase's end
+
+Before a phase's release, its first step, the logic the phase changed is measured, so no sweep piles up before a big
+release. The project picks a coverage tool and a mutation tool for its languages, as scripts outside its tidy and test
+commands, which can also run on one file.
+
+1. **The files:** the logic files changed since the last release's tag, from `git diff --name-only <tag>..HEAD` over the
+   logic folders. Screens and window code are left, since a mistake there shows at once.
+2. **Each file through mutation,** one at a time, and every survivor read as one of three: **a missing test**, where a
+   decision states the rule and the test earns its place (the code style's tests); **equivalent**, where no test could
+   tell the change apart, left and named in the commit message by kind; or **a behaviour no decision states**, which is
+   not pinned as it stands but goes to the owner, who rules on it before the version is raised.
+3. **Coverage once,** over all the logic: a new file nothing reaches shows there.
+
+A test written for a survivor is seen to fail with the mutant in place, by running the tool again on the file. The same
+pass, run before and after a refactor of the core, shows whether the refactor lost a check.
 
 ---
 

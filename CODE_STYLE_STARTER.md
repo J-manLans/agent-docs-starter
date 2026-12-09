@@ -109,8 +109,10 @@ For a product styled with CSS:
 How tests are written; when they are written (first, from the owner's rules, or after) is a decision of the project.
 
 - **As few tests as cover the behaviour.** A test earns its place only if breaking the code it guards turns it red, and
-  no other test already does. No tests of the language or of a library; no repeating a test over values that take the
-  same path. Asserts that check one behaviour share one test.
+  no other test already does; and only when a plausible mistake would break a rule that someone running the program
+  would mind, and would not show at once on screen. A mutant that survives is a place to look, not a test owed: a test
+  for every survivor makes the score the aim. No tests of the language or of a library; no repeating a test over values
+  that take the same path. Asserts that check one behaviour share one test.
 - **Unit tests mirror the source,** one test file per source file, in a `tests/unit/` tree shaped like `src/`. A unit
   test asks whether one file keeps its promise, and may use real collaborators to do it.
 - **Integration tests** check that parts across modules hand off to each other.

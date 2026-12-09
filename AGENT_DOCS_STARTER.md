@@ -109,11 +109,13 @@ reason is not obvious keeps it, in one clause, since the reason is what stops a 
 - _Commits:_ who commits what, and what a message carries.
 - _How to work with the owner:_ the working style (see below).
 - _Commands, and what each kind of change runs:_ tests, type checks, lint, probes.
-- _Verify before asserting:_ the mistakes that cost a wrong conclusion once, as one-line warnings. Four proved
+- _Verify before asserting:_ the mistakes that cost a wrong conclusion once, as one-line warnings. Six proved
   themselves early, so start with them: a changed decision touches every file that restates it, so search the docs for
   its old words before calling the batch done; a claim goes into a commit message only after it was run; a docs edit and
-  its commit run as one chain that stops at the first failure, so a commit never names docs it does not hold; and a doc
-  looks unused only after its `git log` says so, since empty now may mean just cleared.
+  its commit run as one chain that stops at the first failure, so a commit never names docs it does not hold; a doc
+  looks unused only after its `git log` says so, since empty now may mean just cleared; when comparing two versions,
+  confirm the variable was free to vary, since pinning it makes "no change" vacuous; and a passing diff means the code
+  agreed, not that the question was asked, so check what the run actually used.
 - _Traps:_ short warnings about the code. The detail lives in the owning file; the trap stays here only as a pointer.
 
 No state, no progress, no decisions, no history. Those have homes of their own.

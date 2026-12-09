@@ -222,14 +222,31 @@ outside its tidy and test commands, which can also run on one file.
 1. **The files:** the logic files the phase's branch changed, from `git diff --name-only main...HEAD` over the logic
    folders; in a project with no remote, and so no phase branches, from the phase's first commit instead. Screens and
    window code are left, since a mistake there shows at once.
-2. **Each file through mutation,** one at a time, and every survivor read as one of three: **a missing test**, where a
-   decision states the rule and the test earns its place (the code style's tests); **equivalent**, where no test could
-   tell the change apart, left and named in the commit message by kind; or **a behaviour no decision states**, which is
-   not pinned as it stands but goes to the owner, who rules on it before the version is raised.
-3. **Coverage once,** over all the logic: a new file nothing reaches shows there.
+2. **Each file through mutation,** one at a time, and every survivor and uncovered line sorted by one question: would a
+   caller, through the public surface, notice if this broke? It is **a missing test**, where a decision states the rule
+   and the test earns its place (the code style's tests); **equivalent**, where no test could tell the change apart,
+   left and named in the commit message by kind; **a behaviour no decision states**, which is not pinned as it stands
+   but goes to the owner, who rules on it before the version is raised, since a test would decide it; **code nothing
+   depends on**, such as a defensive branch or output no one reads, listed and not propped up with a test; or **code
+   about to be rebuilt**, skipped.
+3. **Each file read for what it decides,** not only for what the tools flag. A rule kept in a value the code passes (a
+   `None` for "none", a constant, a fixed count) is counted as run by coverage and never turned into another value by
+   most mutation tools, so neither sees it; each such rule is sorted as a survivor is. A file that takes inputs with
+   limits, such as a config, is checked against the input's classes: one test with every input valid at once; one test
+   per invalid class, alone, since a second invalid input in the same test can hide whether the first was caught; a
+   value below, at and above each limit; and a decision table for limits that depend on each other.
+4. **Coverage once,** over all the logic: a new file nothing reaches shows there.
 
-A test written for a survivor is seen to fail with the mutant in place, by running the tool again on the file. The same
-pass, run before and after a refactor of the core, shows whether the refactor lost a check.
+**Test the behaviour, not the mutant.** A test that reads a private field only to kill a mutant pins how the code
+works, not what it does. A test written for a survivor is seen to fail with the mutant in place, by running the tool
+again on the file. Where the tool does not reach, the code is broken by hand, the tests run, and the code restored.
+Every mutation tool has blind spots, such as code it does not mutate, a timeout it counts as caught, or a cache that
+keeps an old copy; a clean run says nothing about them, so the project's testing procedure lists its tool's as traps.
+The same pass, run before and after a refactor of the core, shows whether the refactor lost a check.
+
+**Redundant tests** are looked for only when a file's tests are tightened, not at every phase's end. A coverage report
+that lists, on each line, the tests that ran it shows a test whose lines all list others too, checking the same
+outcome: comment it out and run mutation on the file again. If nothing new survives, propose removing it.
 
 ---
 
@@ -296,3 +313,7 @@ A pass at the end of a session that ties the docs back together. It checks, in o
 It reports only what needs the owner, and flags borderline calls instead of guessing: whether something is a decision or
 still open, an idea or a problem, is the owner's to say. What changed is in the commit message, and what was checked and
 found fine is left out; the same goes for any report on docs.
+
+**When the owner leaves.** If the owner says to go ahead and leaves, the sweep does only the mechanical parts: removing
+finished items, moving things to the right file, adding terms. A borderline call is left as it is and listed in the
+commit message, so it waits for the owner.
